@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d33">
+  <title>حظيرة الخرفان</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <span class="topbar-menu" aria-hidden="true">⋮</span>
+      <h1 id="page-title">حظيرة الخرفان</h1>
+      <span class="topbar-arrow" aria-hidden="true">‹</span>
+    </header>
+
+    <main>
+      <section class="page active" id="farm-page" aria-label="الحظيرة">
+        <div class="stats-grid">
+          <div class="stat-card"><strong id="gem-balance">0</strong><span>💎</span><small>الجواهر</small></div>
+          <div class="stat-card"><strong id="point-balance">1500</strong><span>🪙</span><small>النقاط</small></div>
+        </div>
+        <section class="panel farm-panel">
+          <div class="panel-heading">
+            <h2>خرفانك <span id="sheep-count">0/16</span></h2>
+            <span class="farm-level" id="farm-level">مستوى الحظيرة — 1</span>
+          </div>
+          <div class="sheep-grid" id="sheep-grid"></div>
+          <p class="muted slots-caption">اسحب الخروف إلى خانة فارغة لنقله، أو فوق خروف من المستوى نفسه لدمجه.</p>
+        </section>
+        <div class="action-grid">
+          <button class="action-card" data-nav="tasks"><span class="action-icon">▶️</span><strong>شاهد فيديو</strong><small id="video-count">0/12 اليوم</small><b>+3 💎</b></button>
+          <button class="action-card" data-nav="invites"><span class="action-icon">🧑‍🤝‍🧑</span><strong>ادعُ صديقًا</strong><small>مكافأة لصديقك</small><b>150 نقطة</b></button>
+        </div>
+      </section>
+
+      <section class="page" id="store-page" aria-label="المخزن">
+        <div class="wallet-card"><span>💎 <strong id="store-gem-balance">0</strong></span><span>متجرك</span></div>
+        <label class="player-id-field" for="player-id">معرّف لاعب Free Fire
+          <input id="player-id" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="اكتب معرّف اللاعب بالأرقام">
+          <small>لا تكتب كلمة مرور حسابك.</small>
+        </label>
+        <div class="store-grid" id="store-grid"></div>
+        <p class="disclaimer">طلبات الاستبدال تُرسل عبر واتساب للمراجعة اليدوية؛ لا يتم شحن الجواهر تلقائيًا. يلزم مزوّد شحن رسمي لإتمامها.</p>
+      </section>
+
+      <section class="page" id="invites-page" aria-label="الدعوات">
+        <section class="panel invite-banner">
+          <h2>🎁 مكافأة دعوة الأصدقاء</h2>
+          <p>شارك رابطك الخاص. يحصل صديقك على <strong>150 نقطة</strong> عند انضمامه والتحقق من الدعوة.</p>
+        </section>
+        <section class="panel invite-panel">
+          <h2>ادعُ واكسب</h2>
+          <p class="muted">رابط الدعوة الخاص بك:</p>
+          <div class="invite-link-row">
+            <input id="invite-url" readonly aria-label="رابط الدعوة">
+            <button type="button" id="copy-invite">نسخ</button>
+          </div>
+          <button class="primary-button" id="share-invite">شارك الرابط مع أصدقائك</button>
+          <p class="disclaimer">نسخة تجريبية: احتساب الدعوات والمكافآت يحتاج إلى خادم وحسابات مستخدمين.</p>
+        </section>
+      </section>
+
+      <section class="page" id="tasks-page" aria-label="المهام">
+        <section class="panel tasks-panel">
+          <header class="tasks-heading">
+            <div><small>مهام الحظيرة</small><h2>أنجز المهام واربح الجواهر</h2></div>
+            <span class="tasks-heading-icon">🎯</span>
+          </header>
+          <div class="task-list">
+            <article class="task-card">
+              <span class="task-icon">⏱️</span>
+              <div class="task-details">
+                <h3>ابقَ في التطبيق لمدة ساعة</h3>
+                <p id="hour-progress">0 / 60 دقيقة</p>
+                <div class="progress-track"><span id="hour-bar"></span></div>
+              </div>
+              <button class="task-reward" id="claim-hour" type="button">💎 +10</button>
+            </article>
+            <article class="task-card">
+              <span class="task-icon">⌛</span>
+              <div class="task-details">
+                <h3>ابقَ في التطبيق لمدة ساعتين</h3>
+                <p id="two-hour-progress">0 / 120 دقيقة</p>
+                <div class="progress-track"><span id="two-hour-bar"></span></div>
+              </div>
+              <button class="task-reward" id="claim-two-hour" type="button">💎 +20</button>
+            </article>
+            <article class="task-card">
+              <span class="task-icon">🐑</span>
+              <div class="task-details">
+                <h3>اشترِ خروف المستوى 4 مرتين</h3>
+                <p id="level-four-progress">0 / 2</p>
+                <div class="progress-track"><span id="level-four-bar"></span></div>
+              </div>
+              <button class="task-reward" id="claim-level-four" type="button">💎 +30</button>
+            </article>
+            <article class="task-card video-task">
+              <span class="task-icon">▶️</span>
+              <div class="task-details">
+                <h3>شاهد فيديو واكسب جواهر</h3>
+                <p>مشاهدات اليوم: <strong id="tasks-video-count">0/12</strong> · 3 جواهر للفيديو</p>
+                <div class="progress-track"><span id="video-bar"></span></div>
+              </div>
+              <button class="task-reward video-reward" id="watch-video" type="button">شاهد 4 ثوانٍ</button>
+            </article>
+          </div>
+          <p class="tasks-note">يُحتسب وقت الاستخدام عندما يكون التطبيق مفتوحًا وظاهرًا على الشاشة.</p>
+          <p class="disclaimer">الفيديو التجريبي مدته 4 ثوانٍ؛ يلزم ربط مزوّد إعلانات معتمد قبل الإطلاق.</p>
+        </section>
+      </section>
+
+      <section class="page" id="profile-page" aria-label="ملفي">
+        <section class="panel info-panel">
+          <span class="large-emoji">🐑</span>
+          <h2>حظيرة اللاعب</h2>
+          <p>النقاط: <strong id="profile-points">1500</strong></p>
+          <p>الجواهر: <strong id="profile-gems">0</strong></p>
+          <div class="google-account" id="google-account">
+            <button class="google-signin" id="google-signin" type="button">
+              <span class="google-g">G</span>
+              <span>متابعة باستخدام Google</span>
+            </button>
+          </div>
+          <p class="disclaimer">نموذج غير تابع لشركة Garena. لا تدخل كلمة مرور حسابك؛ استخدم معرّف اللاعب فقط عند طلب الاستبدال.</p>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل">
+      <button class="nav-button active" data-nav="farm"><span>🏡</span><small>الحظيرة</small></button>
+      <button class="nav-button" data-nav="store"><span>🧺</span><small>المخزن</small></button>
+      <button class="nav-button" data-nav="invites"><span>👥</span><small>الدعوات</small></button>
+      <button class="nav-button" data-nav="tasks"><span>📋</span><small>المهام</small></button>
+      <button class="nav-button" data-nav="profile"><span>🧑‍🌾</span><small>ملفي</small></button>
+    </nav>
+  </div>
+  <dialog id="level-dialog">
+    <section class="level-modal">
+      <h2>اختَر مستوى الخروف</h2>
+      <div class="level-choice-grid" id="level-choice-grid"></div>
+      <p class="level-balance">لديك <strong id="modal-points">1500</strong> نقطة</p>
+      <button class="close-dialog" id="close-level-dialog" type="button">إغلاق</button>
+    </section>
+  </dialog>
+  <dialog id="video-dialog">
+    <section class="video-modal">
+      <button class="video-cancel" id="cancel-video" type="button" aria-label="إلغاء مشاهدة الفيديو">×</button>
+      <h2>فيديو تجريبي</h2>
+      <div class="video-scene" aria-label="مشهد خروف متحرك">
+        <span class="video-sun">☀️</span>
+        <span class="video-sheep">🐑</span>
+        <span class="video-hill">🌱</span>
+      </div>
+      <p>أكمل المشاهدة لتحصل على 3 جواهر</p>
+      <div class="progress-track"><span id="video-player-bar"></span></div>
+      <strong><span id="video-seconds">4</span> ثوانٍ</strong>
+    </section>
+  </dialog>
+  <dialog id="google-dialog">
+    <section class="google-modal">
+      <button class="google-close" id="google-close" type="button" aria-label="إغلاق">×</button>
+      <div class="google-modal-logo">G</div>
+      <h2>اختَر حسابًا</h2>
+      <p>أدخل عنوان Gmail الذي تريد استخدامه</p>
+      <label class="google-email-label" for="google-email">البريد الإلكتروني</label>
+      <input class="google-email-input" id="google-email" type="email" autocomplete="email" placeholder="name@gmail.com">
+      <button class="google-continue" id="google-select-account" type="button">اختيار هذا الحساب</button>
+      <small class="google-disclaimer">هذه ليست مصادقة Google حقيقية. يلزم Firebase أو Google OAuth قبل الإطلاق.</small>
+    </section>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
