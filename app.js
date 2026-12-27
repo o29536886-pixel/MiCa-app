@@ -271,8 +271,10 @@ function requestRedeem(diamonds, price) {
     `التكلفة: ${price} جوهرة داخل التطبيق`,
     "أرجو تأكيد توفر الشحن قبل الخصم."
   ].join("\n");
+  state.gems -= price;
+  save();
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-  notify("أُعدّ طلبك في واتساب. لا تخصم الجواهر قبل تأكيد الشحن.");
+  notify(`خصم ${price} جوهرة وأُرسل طلبك إلى واتساب`);
 }
 
 document.querySelector("#close-level-dialog").addEventListener("click", () => {
