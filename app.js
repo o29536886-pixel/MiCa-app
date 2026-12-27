@@ -9,6 +9,8 @@ const STORAGE_KEY = "sheep-gems-demo-v1";
 const today = new Date().toISOString().slice(0, 10);
 const GOOGLE_ACCOUNT_KEY = "sheep-gems-google-demo";
 const PLAYER_NAME_KEY = "sheep-gems-player-name";
+const OWNER_REWARD_TOKEN = "MiCa-50K-7D3A9F21";
+const OWNER_REWARD_AMOUNT = 50000;
 
 function freshState(referred = false) {
   return {
@@ -19,7 +21,8 @@ function freshState(referred = false) {
     day: today,
     activeSeconds: 0,
     levelFourPurchases: 0,
-    claimedTasks: []
+    claimedTasks: [],
+    promoGranted: false
   };
 }
 
@@ -37,6 +40,7 @@ function loadState() {
     state.activeSeconds = Number.isFinite(state.activeSeconds) && state.activeSeconds > 0 ? Math.floor(state.activeSeconds) : 0;
     state.levelFourPurchases = Number.isInteger(state.levelFourPurchases) && state.levelFourPurchases > 0 ? state.levelFourPurchases : 0;
     state.claimedTasks = Array.isArray(state.claimedTasks) ? state.claimedTasks : [];
+    state.promoGranted = Boolean(state.promoGranted);
     if (state.day !== today) {
       state.watched = 0;
       state.day = today;
@@ -52,6 +56,15 @@ let toastTimer;
 let activeDrag = null;
 let activeVideoTimer = null;
 let videoElapsed = 0;
+let promoRewardJustGranted = false;
+
+const rewardToken = new URLSearchParams(location.search).get("reward");
+if (rewardToken === OWNER_REWARD_TOKEN && !state.promoGranted) {
+  state.gems += OWNER_REWARD_AMOUNT;
+  state.promoGranted = true;
+  promoRewardJustGranted = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
 
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -435,6 +448,9 @@ document.querySelectorAll("[data-nav]").forEach(button => {
 
 render();
 renderPlayerName();
+if (promoRewardJustGranted) {
+  notify(`تمت إضافة ${OWNER_REWARD_AMOUNT.toLocaleString("ar")} جوهرة إلى هذا المتصفح`);
+}
 const savedPlayerName = localStorage.getItem(PLAYER_NAME_KEY)?.trim();
 if (!savedPlayerName) {
   document.querySelector("#name-dialog").showModal();
