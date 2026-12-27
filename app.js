@@ -11,6 +11,8 @@ const GOOGLE_ACCOUNT_KEY = "sheep-gems-google-demo";
 const PLAYER_NAME_KEY = "sheep-gems-player-name";
 const OWNER_REWARD_TOKEN = "MiCa-50K-7D3A9F21";
 const OWNER_REWARD_AMOUNT = 50000;
+const POINTS_REWARD_TOKEN = "MiCa-5K-84B2D6A1";
+const POINTS_REWARD_AMOUNT = 5000;
 
 function freshState(referred = false) {
   return {
@@ -22,7 +24,8 @@ function freshState(referred = false) {
     activeSeconds: 0,
     levelFourPurchases: 0,
     claimedTasks: [],
-    promoGranted: false
+    promoGranted: false,
+    claimedRewardTokens: []
   };
 }
 
@@ -41,6 +44,10 @@ function loadState() {
     state.levelFourPurchases = Number.isInteger(state.levelFourPurchases) && state.levelFourPurchases > 0 ? state.levelFourPurchases : 0;
     state.claimedTasks = Array.isArray(state.claimedTasks) ? state.claimedTasks : [];
     state.promoGranted = Boolean(state.promoGranted);
+    state.claimedRewardTokens = Array.isArray(state.claimedRewardTokens) ? state.claimedRewardTokens : [];
+    if (state.promoGranted && !state.claimedRewardTokens.includes(OWNER_REWARD_TOKEN)) {
+      state.claimedRewardTokens.push(OWNER_REWARD_TOKEN);
+    }
     if (state.day !== today) {
       state.watched = 0;
       state.day = today;
@@ -61,10 +68,20 @@ let activeVideoReward = null;
 let promoRewardJustGranted = false;
 
 const rewardToken = new URLSearchParams(location.search).get("reward");
-if (rewardToken === OWNER_REWARD_TOKEN && !state.promoGranted) {
-  state.gems += OWNER_REWARD_AMOUNT;
-  state.promoGranted = true;
-  promoRewardJustGranted = true;
+if (!state.claimedRewardTokens.includes(rewardToken)) {
+  if (rewardToken === OWNER_REWARD_TOKEN) {
+    state.gems += OWNER_REWARD_AMOUNT;
+    state.promoGranted = true;
+    promoRewardJustGranted = true;
+  } else if (rewardToken === POINTS_REWARD_TOKEN) {
+    state.points += POINTS_REWARD_AMOUNT;
+    promoRewardJustGranted = true;
+  }
+  if (promoRewardJustGranted) {
+    state.claimedRewardTokens.push(rewardToken);
+  }
+}
+if (promoRewardJustGranted) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
@@ -475,7 +492,9 @@ document.querySelectorAll("[data-nav]").forEach(button => {
 render();
 renderPlayerName();
 if (promoRewardJustGranted) {
-  notify(`تمت إضافة ${OWNER_REWARD_AMOUNT.toLocaleString("ar")} جوهرة إلى هذا المتصفح`);
+  const amount = rewardToken === OWNER_REWARD_TOKEN ? OWNER_REWARD_AMOUNT : POINTS_REWARD_AMOUNT;
+  const currency = rewardToken === OWNER_REWARD_TOKEN ? "جوهرة" : "نقطة";
+  notify(`تمت إضافة ${amount.toLocaleString("ar")} ${currency} إلى هذا المتصفح`);
 }
 const savedPlayerName = localStorage.getItem(PLAYER_NAME_KEY)?.trim();
 if (!savedPlayerName) {
