@@ -106,9 +106,18 @@
               </div>
               <button class="task-reward video-reward" id="watch-video" type="button">شاهد 4 ثوانٍ</button>
             </article>
+            <article class="task-card video-task">
+              <span class="task-icon">🎬</span>
+              <div class="task-details">
+                <h3>شاهد فيديو 15 ثانية واكسب نقاطًا</h3>
+                <p>مشاهدات اليوم: <strong id="long-video-count">0/12</strong> · 100 نقطة للفيديو</p>
+                <div class="progress-track"><span id="long-video-bar"></span></div>
+              </div>
+              <button class="task-reward video-reward" id="watch-long-video" type="button">شاهد 15 ثانية</button>
+            </article>
           </div>
           <p class="tasks-note">يُحتسب وقت الاستخدام عندما يكون التطبيق مفتوحًا وظاهرًا على الشاشة.</p>
-          <p class="disclaimer">الفيديو التجريبي مدته 4 ثوانٍ؛ يلزم ربط مزوّد إعلانات معتمد قبل الإطلاق.</p>
+          <p class="disclaimer">الفيديوهات تجريبية وليست إعلانات فعلية. حد المشاهدات 12 فيديو يوميًا بالمجموع.</p>
         </section>
       </section>
 
@@ -165,7 +174,7 @@
         <span class="video-sheep">🐑</span>
         <span class="video-hill">🌱</span>
       </div>
-      <p>أكمل المشاهدة لتحصل على 3 جواهر</p>
+      <p id="video-reward-message">أكمل المشاهدة لتحصل على 3 جواهر</p>
       <div class="progress-track"><span id="video-player-bar"></span></div>
       <strong><span id="video-seconds">4</span> ثوانٍ</strong>
     </section>
@@ -183,6 +192,6 @@
     </section>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261227-2"></script>
+  <script src="app.js?v=20261227-3"></script>
 </body>
 </html>

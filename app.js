@@ -56,6 +56,8 @@ let toastTimer;
 let activeDrag = null;
 let activeVideoTimer = null;
 let videoElapsed = 0;
+let activeVideoDuration = 0;
+let activeVideoReward = null;
 let promoRewardJustGranted = false;
 
 const rewardToken = new URLSearchParams(location.search).get("reward");
@@ -212,7 +214,16 @@ function renderTaskProgress() {
   updateTaskReward("level-four", state.levelFourPurchases >= 2, 30);
   const videoButton = document.querySelector("#watch-video");
   videoButton.disabled = videoCount >= 12 || activeVideoTimer !== null;
-  videoButton.textContent = videoCount >= 12 ? "اكتمل اليوم" : activeVideoTimer ? `${4 - videoElapsed} ثوانٍ` : "شاهد 4 ثوانٍ";
+  videoButton.textContent = videoCount >= 12
+    ? "اكتمل اليوم"
+    : activeVideoTimer && activeVideoDuration === 4
+      ? `${4 - videoElapsed} ثوانٍ`
+      : "شاهد 4 ثوانٍ";
+  const longVideoButton = document.querySelector("#watch-long-video");
+  longVideoButton.disabled = videoCount >= 12 || activeVideoTimer !== null;
+  longVideoButton.textContent = videoCount >= 12 ? "اكتمل اليوم" : activeVideoTimer && activeVideoDuration === 15 ? `${15 - videoElapsed} ثانية` : "شاهد 15 ثانية";
+  document.querySelector("#long-video-count").textContent = `${videoCount}/12`;
+  document.querySelector("#long-video-bar").style.width = `${(videoCount / 12) * 100}%`;
 }
 
 function updateTaskReward(task, complete, reward) {
@@ -344,20 +355,26 @@ document.addEventListener("pointermove", moveSheepDrag);
 document.addEventListener("pointerup", finishSheepDrag);
 document.addEventListener("pointercancel", finishSheepDrag);
 
-function watchVideo() {
+function watchVideo(duration, reward) {
   if (state.watched >= 12) return notify("وصلت إلى الحد اليومي للفيديوهات");
   if (activeVideoTimer !== null) return;
   videoElapsed = 0;
-  document.querySelector("#video-seconds").textContent = "4";
+  activeVideoDuration = duration;
+  activeVideoReward = reward;
+  document.querySelector("#video-seconds").textContent = String(duration);
   document.querySelector("#video-player-bar").style.width = "0%";
+  document.querySelector(".video-sheep").style.animationDuration = `${duration}s`;
+  document.querySelector("#video-reward-message").textContent = reward.type === "gems"
+    ? `أكمل المشاهدة لتحصل على ${reward.amount} جواهر`
+    : `أكمل المشاهدة لتحصل على ${reward.amount} نقطة`;
   document.querySelector("#video-dialog").showModal();
   activeVideoTimer = setInterval(() => {
     if (document.visibilityState !== "visible") return;
     videoElapsed += 1;
-    document.querySelector("#video-seconds").textContent = String(Math.max(0, 4 - videoElapsed));
-    document.querySelector("#video-player-bar").style.width = `${Math.min(100, (videoElapsed / 4) * 100)}%`;
+    document.querySelector("#video-seconds").textContent = String(Math.max(0, activeVideoDuration - videoElapsed));
+    document.querySelector("#video-player-bar").style.width = `${Math.min(100, (videoElapsed / activeVideoDuration) * 100)}%`;
     renderTaskProgress();
-    if (videoElapsed >= 4) finishVideo();
+    if (videoElapsed >= activeVideoDuration) finishVideo();
   }, 1000);
   renderTaskProgress();
 }
@@ -367,19 +384,26 @@ function finishVideo() {
   activeVideoTimer = null;
   document.querySelector("#video-dialog").close();
   state.watched += 1;
-  state.gems += 3;
+  if (activeVideoReward.type === "gems") state.gems += activeVideoReward.amount;
+  else state.points += activeVideoReward.amount;
+  const rewardText = activeVideoReward.type === "gems"
+    ? `${activeVideoReward.amount} جواهر`
+    : `${activeVideoReward.amount} نقطة`;
+  activeVideoReward = null;
   save();
-  notify("اكتمل الفيديو؛ ربحت 3 جواهر");
+  notify(`اكتمل الفيديو؛ ربحت ${rewardText}`);
 }
 
 function cancelVideo() {
   if (activeVideoTimer !== null) clearInterval(activeVideoTimer);
   activeVideoTimer = null;
+  activeVideoReward = null;
   document.querySelector("#video-dialog").close();
   renderTaskProgress();
   notify("تم إلغاء مشاهدة الفيديو");
 }
-document.querySelector("#watch-video").addEventListener("click", watchVideo);
+document.querySelector("#watch-video").addEventListener("click", () => watchVideo(4, { type: "gems", amount: 3 }));
+document.querySelector("#watch-long-video").addEventListener("click", () => watchVideo(15, { type: "points", amount: 100 }));
 document.querySelector("#cancel-video").addEventListener("click", cancelVideo);
 document.querySelector("#video-dialog").addEventListener("cancel", event => {
   event.preventDefault();
