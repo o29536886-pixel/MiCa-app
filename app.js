@@ -8,6 +8,7 @@ const WHATSAPP_NUMBER = "213779102745";
 const STORAGE_KEY = "sheep-gems-demo-v1";
 const today = new Date().toISOString().slice(0, 10);
 const GOOGLE_ACCOUNT_KEY = "sheep-gems-google-demo";
+const PLAYER_NAME_KEY = "sheep-gems-player-name";
 
 function freshState(referred = false) {
   return {
@@ -102,6 +103,11 @@ function renderGoogleAccount() {
     renderGoogleAccount();
     notify("تم تسجيل الخروج تجريبيًا");
   });
+}
+
+function renderPlayerName() {
+  const name = localStorage.getItem(PLAYER_NAME_KEY)?.trim();
+  document.querySelector("#player-name").textContent = name || "اللاعب";
 }
 
 function getFarmLevel() {
@@ -428,6 +434,23 @@ document.querySelectorAll("[data-nav]").forEach(button => {
 });
 
 render();
+renderPlayerName();
+const savedPlayerName = localStorage.getItem(PLAYER_NAME_KEY)?.trim();
+if (!savedPlayerName) {
+  document.querySelector("#name-dialog").showModal();
+}
+document.querySelector("#name-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.querySelector("#name-input").value.trim();
+  if (!name) return;
+  localStorage.setItem(PLAYER_NAME_KEY, name);
+  renderPlayerName();
+  document.querySelector("#name-dialog").close();
+});
+document.querySelector("#edit-player-name").addEventListener("click", () => {
+  document.querySelector("#name-input").value = localStorage.getItem(PLAYER_NAME_KEY) || "";
+  document.querySelector("#name-dialog").showModal();
+});
 
 let lastVisibleTick = document.visibilityState === "visible" ? Date.now() : null;
 document.addEventListener("visibilitychange", () => {

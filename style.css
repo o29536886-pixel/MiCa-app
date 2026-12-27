@@ -63,6 +63,12 @@ h2 { margin: 0; font-size: 21px; }
 .info-panel h2 { margin: 12px 0; }
 .info-panel p { line-height: 1.8; }
 .large-emoji { font-size: 64px; display: block; }
+.name-modal { min-width: min(86vw, 390px); padding: 26px 22px; border-radius: 22px; background: #173650; color: #e8f2ff; text-align: center; }
+.name-modal h2 { margin: 8px 0 20px; }
+.name-modal label { display: block; margin-bottom: 7px; text-align: right; }
+.name-modal input { width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid #46677e; border-radius: 12px; background: #102a46; color: #e8f2ff; font: inherit; }
+.name-modal small { display: block; margin-top: 14px; color: #a6bac8; line-height: 1.7; }
+.profile-name-greeting { color: #42d6b2; }
 .google-account { margin-top: 18px; }
 .google-signin { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #4b6680; border-radius: 14px; background: #fff; color: #1f1f1f; font-weight: 700; }
 .google-g { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(#4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%); color: #fff; font-family: Arial, sans-serif; font-size: 19px; text-shadow: 0 0 2px #333; }

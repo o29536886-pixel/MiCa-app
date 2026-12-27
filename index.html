@@ -115,7 +115,8 @@
       <section class="page" id="profile-page" aria-label="ملفي">
         <section class="panel info-panel">
           <span class="large-emoji">🐑</span>
-          <h2>حظيرة اللاعب</h2>
+          <h2>حظيرة <span id="player-name">اللاعب</span></h2>
+          <button class="secondary-button" id="edit-player-name" type="button">تغيير الاسم</button>
           <p>النقاط: <strong id="profile-points">1500</strong></p>
           <p>الجواهر: <strong id="profile-gems">0</strong></p>
           <div class="google-account" id="google-account">
@@ -144,6 +145,16 @@
       <p class="level-balance">لديك <strong id="modal-points">1500</strong> نقطة</p>
       <button class="close-dialog" id="close-level-dialog" type="button">إغلاق</button>
     </section>
+  </dialog>
+  <dialog id="name-dialog">
+    <form class="name-modal" id="name-form">
+      <span class="large-emoji">🐑</span>
+      <h2>مرحبًا بك في حظيرة الخرفان</h2>
+      <label for="name-input">ما اسمك؟</label>
+      <input id="name-input" name="name" maxlength="40" autocomplete="name" required placeholder="اكتب اسمك">
+      <button class="primary-button" type="submit">متابعة</button>
+      <small>الاسم يُحفظ في هذا المتصفح فقط، ولا يُستخدم للتحقق من الهوية.</small>
+    </form>
   </dialog>
   <dialog id="video-dialog">
     <section class="video-modal">
